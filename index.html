@@ -39,25 +39,38 @@
     <main>
 
         <section class="hero" id="inicio">
-            <p class="fita">Desde 2014 • Atendimento masculino e feminino</p>
+            
+            <div class="placa">
+                <div class="placa-logo">
+                    <img src="img/logo.png" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
+                </div>
+                <div class="placa-centro">
 
-            <h1>
-                Corte de qualidade,
-                <span class="destaque">preço justo</span>
-                e sem enrolação.
-            </h1>
-
-            <p class="hero-sub">Atendimento exclusivo por ordem de chegada • Ambiente familiar</p>
-
-            <p class="status" id="statusSalao">
+                    <img class="placa-preco-img" src="img/25.png" alt="Corte masculino R$ 25,00">
+                    <p class="placa-pagamento">Aceitamos cartão e Pix</p>
+                    <p class="status" id="statusSalao" aria-live="polite">
                 <span class="status-bolinha"></span>
                 <span id="statusTexto">Conferindo horário...</span>
             </p>
+                    
+                    
+                </div>
+                <div class="placa-foto">
+                    <div class="placa-espelho">
+                        <img src="img/cliente.jpg" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
+                    </div>
+                </div>
+            </div>
+            
         </section>
 
         <div class="faixa-barbeiro"></div>
 
         <section class="secao papel" id="salao">
+            <header class="secao-titulo">
+            <p class="rabisco">conheça nossa história</p>
+                    <h2>Um salão feito para quem valoriza bom atendimento e honestidade</h2>
+                    </header>
             <div class="historia">
                 <figure class="polaroide">
                     <img src="img/dono.jpg" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
@@ -65,8 +78,7 @@
                 </figure>
 
                 <div class="historia-texto">
-                    <p class="rabisco">conheça nossa história</p>
-                    <h2>Um salão feito para quem valoriza bom atendimento e honestidade.</h2>
+                    
                     <p>
                         Fundado em <strong>2014</strong>, o Salão de Beleza do Trabalhador nasceu com uma proposta simples:
                         oferecer cortes masculinos e femininos bem feitos, em um espaço limpo, organizado e com preço justo
@@ -99,7 +111,6 @@
             <header class="secao-titulo">
                 <p class="rabisco">valores transparentes</p>
                 <h2>Serviços e tabela de preços</h2>
-                <p>Qualquer estilo de corte com preço único e acessível. Marque os serviços e veja o total.</p>
             </header>
 
             <form class="tabela" id="tabelaPrecos">
@@ -114,33 +125,33 @@
                 </label>
 
                 <label class="item">
-                    <input type="checkbox" name="servico" data-preco="30">
+                    <input type="checkbox" name="servico" data-preco="50">
                     <span class="item-info">
                         <span class="item-nome">Corte feminino</span>
-                        <span class="item-desc">Cortes retos, repicados, pontas e renovação do visual. <b class="confirmar">[Confirmar detalhes]</b></span>
+                        <span class="item-desc">Cortes retos, repicados, pontas e renovação do visual.</span>
                     </span>
                     <span class="item-pontos"></span>
-                    <span class="item-preco"><small>a partir de</small> R$ 30,00</span>
+                    <span class="item-preco"><small>a partir de</small> R$ 50,00</span>
                 </label>
 
                 <label class="item">
-                    <input type="checkbox" name="servico" data-preco="">
+                    <input type="checkbox" name="servico" data-preco="35">
                     <span class="item-info">
                         <span class="item-nome">Barba / acabamento (pezinho)</span>
-                        <span class="item-desc">Alinhamento na navalha, desenho de barba e acabamento. <b class="confirmar">[Confirmar se oferece]</b></span>
+                        <span class="item-desc">Alinhamento na navalha, desenho de barba e acabamento.</span>
                     </span>
                     <span class="item-pontos"></span>
-                    <span class="item-preco aconfirmar">R$ [confirmar]</span>
+                    <span class="item-preco"><small>a partir de</small> R$ 35,00</span>
                 </label>
 
                 <label class="item">
-                    <input type="checkbox" name="servico" data-preco="">
+                    <input type="checkbox" name="servico" data-preco="20">
                     <span class="item-info">
                         <span class="item-nome">Outros serviços (sobrancelha / hidratação)</span>
                         <span class="item-desc">Espaço reservado para serviços adicionais que o proprietário quiser divulgar.</span>
                     </span>
                     <span class="item-pontos"></span>
-                    <span class="item-preco aconfirmar">R$ [confirmar]</span>
+                    <span class="item-preco"><small>a partir de</small> R$ 20,00</span>
                 </label>
 
                 <div class="total">
@@ -157,7 +168,7 @@
         </section>
 
         <section class="secao papel" id="video">
-            <header class="secao-titulo">
+           <header class="secao-titulo">
                 <p class="rabisco">dá o play!</p>
                 <h2>Conheça o salão por dentro</h2>
                 <p>O próprio dono apresenta o espaço novo, a fachada e como chegar. Dá para ver tudo antes de passar por aqui.</p>
@@ -205,25 +216,21 @@
 
             <div class="cartoes">
                 <article class="cartao">
-                    <span class="cartao-numero">01</span>
                     <h3>Desde 2014</h3>
                     <p>Mais de uma década de história e experiência atendendo os moradores e trabalhadores da região.</p>
                 </article>
 
                 <article class="cartao">
-                    <span class="cartao-numero">02</span>
                     <h3>Ordem de chegada</h3>
                     <p>Chegou, cortou. Não trabalhamos com hora marcada para evitar atrasos e facilitar sua rotina.</p>
                 </article>
 
                 <article class="cartao">
-                    <span class="cartao-numero">03</span>
                     <h3>Preço de trabalhador</h3>
                     <p>Valores justos e acessíveis para cortes masculinos e femininos, sem cobranças surpresa.</p>
                 </article>
 
                 <article class="cartao">
-                    <span class="cartao-numero">04</span>
                     <h3>Atendimento direto</h3>
                     <p>Atendido diretamente pelo proprietário, com boa conversa, bom humor e foco total no seu corte.</p>
                 </article>
@@ -234,10 +241,7 @@
             <header class="secao-titulo">
                 <p class="rabisco">venha fazer uma visita</p>
                 <h2>Horários e localização</h2>
-                <p>Não precisa agendar! Basta conferir nosso horário e passar no salão.</p>
             </header>
-
-            <p class="aviso-mudanca">Mudamos de endereço! Agora estamos num espaço novo, mais amplo e mais aconchegante.</p>
 
             <div class="blocos">
                 <article class="bloco">
