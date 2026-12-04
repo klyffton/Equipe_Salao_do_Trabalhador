@@ -1,4 +1,4 @@
-// 1. Sombra no menu ao rolar a página
+// Sombra no menu ao rolar a página
 const topo = document.getElementById("topo");
 
 window.addEventListener("scroll", function () {
@@ -9,7 +9,7 @@ window.addEventListener("scroll", function () {
     }
 });
 
-// 2. Verificar se o salão está aberto ou fechado no momento
+// Verificar se o salão está aberto ou fechado no momento
 const HORARIOS = {
     0: null, // Domingo: fechado
     1: { abre: 8, fecha: 19 },
@@ -40,7 +40,7 @@ function atualizarStatus() {
 
 atualizarStatus();
 
-// 3. Destacar o dia de hoje na lista de horários
+// Destacar o dia de hoje na lista de horários
 const diaHoje = new Date().getDay();
 const linhasHorarios = document.querySelectorAll("#listaHorarios li");
 
@@ -50,33 +50,24 @@ linhasHorarios.forEach(function (linha) {
     }
 });
 
-// 4. Somar os serviços marcados na tabela de preços
+// Somar os serviços marcados na tabela de preços
 const formPrecos = document.getElementById("tabelaPrecos");
 const totalValor = document.getElementById("totalValor");
-const totalAviso = document.getElementById("totalAviso");
 
 function calcularTotal() {
     let total = 0;
-    let temSemPreco = false;
-
     const marcados = formPrecos.querySelectorAll("input[name='servico']:checked");
 
     marcados.forEach(function (campo) {
-        const preco = parseFloat(campo.dataset.preco);
-        if (isNaN(preco)) {
-            temSemPreco = true;
-        } else {
-            total += preco;
-        }
+        total += parseFloat(campo.dataset.preco);
     });
 
     totalValor.textContent = "R$ " + total.toFixed(2).replace(".", ",");
-    totalAviso.hidden = !temSemPreco;
 }
 
 formPrecos.addEventListener("change", calcularTotal);
 
-// 5. Botão de copiar o número do WhatsApp
+// Botão de copiar o número do WhatsApp
 const botaoCopiar = document.getElementById("botaoCopiar");
 
 botaoCopiar.addEventListener("click", function () {
@@ -88,7 +79,7 @@ botaoCopiar.addEventListener("click", function () {
     }, 2000);
 });
 
-// 6. Botão de play do vídeo
+// Botão de play do vídeo
 const videoSalao = document.getElementById("videoSalao");
 const videoPlay = document.getElementById("videoPlay");
 
