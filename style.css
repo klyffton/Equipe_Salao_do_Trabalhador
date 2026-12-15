@@ -925,7 +925,6 @@ img, video { max-width: 100%; }
 
 /* Botão hambúrguer e link extra do menu: escondidos no desktop */
 .menu-toggle { display: none; }
-.menu-lista .so-mobile { display: none; }
 
 /* ---------- Notebook pequeno ---------- */
 @media (max-width: 1100px) {
@@ -949,10 +948,15 @@ img, video { max-width: 100%; }
     /* Menu vira botão hambúrguer */
     .menu {
         position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
         gap: 12px;
         padding: 8px 16px;
     }
-    .logo { margin-right: auto; }
+    .logo { justify-self: start; }
+    .menu-zap { justify-self: center; }
+    .menu-toggle { justify-self: end; }
 
     .menu-toggle {
         display: flex;
@@ -1088,7 +1092,6 @@ img, video { max-width: 100%; }
 @media (max-width: 640px) {
     body { font-size: .97rem; }
 
-    .menu-zap { padding: 10px 16px; font-size: .8rem; }
     .logo-img { width: 46px; }
     .logo-texto strong { font-size: 1.15rem; }
 
@@ -1153,15 +1156,13 @@ img, video { max-width: 100%; }
 }
 
 /* ---------- Celular pequeno ---------- */
+/* O nome ao lado do logo some para o botão do WhatsApp caber no centro (o nome continua escrito dentro do logo) */
+@media (max-width: 480px) {
+    .logo-texto { display: none; }
+    .logo-img { width: 50px; }
+}
+
 @media (max-width: 400px) {
-    .logo-texto small { display: none; }
-    .logo-texto strong { font-size: 1.05rem; }
-
-    /* WhatsApp sai do topo e passa para dentro do menu */
-    .menu-zap { display: none; }
-    .menu-lista .so-mobile { display: block; }
-    .menu-lista .so-mobile a { color: #6fe0a8; font-weight: 600; }
-
     .secao-titulo h2 { font-size: 1.5rem; }
     .botoes-lado { flex-direction: column; }
     .botao-pequeno { margin-top: 0; }
