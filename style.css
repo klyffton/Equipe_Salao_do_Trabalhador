@@ -14,7 +14,7 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     color: #131426cf;
-    background: #d2d7e9;
+    background: #162033;
 }
 
 h1, h2, h3 {
@@ -841,4 +841,260 @@ a {
 
 .rodape-credito a:hover {
     color: #e5483f;
+}
+
+/* =====================================================
+   RESPONSIVO
+   Pontos de quebra: 1100 (notebook pequeno) · 900 (tablet)
+   640 (celular grande) · 400 (celular pequeno)
+   ===================================================== */
+
+/* Imagens e vídeos nunca passam da largura da tela */
+img, video { max-width: 100%; }
+
+/* Botão hambúrguer e link extra do menu: escondidos no desktop */
+.menu-toggle { display: none; }
+.menu-lista .so-mobile { display: none; }
+
+/* ---------- Notebook pequeno ---------- */
+@media (max-width: 1100px) {
+    .placa {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .9fr);
+        gap: 28px;
+    }
+    .placa-espelho {
+        width: 100%;
+        max-width: 270px;
+        height: auto;
+        aspect-ratio: 270 / 345;
+    }
+    .menu-lista { gap: 28px; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    html { scroll-padding-top: 64px; }
+
+    /* Menu vira botão hambúrguer */
+    .menu {
+        position: relative;
+        gap: 12px;
+        padding: 8px 16px;
+    }
+    .logo { margin-right: auto; }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 11px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .menu-toggle span {
+        display: block;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: transform .25s ease, opacity .2s ease;
+    }
+    .menu-aberto .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-aberto .menu-toggle span:nth-child(2) { opacity: 0; }
+    .menu-aberto .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Desfoque no fundo do topo (em pseudo-elemento, para a lista também desfocar) */
+    .topo { backdrop-filter: none; }
+    .topo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Lista colada no topo, com a mesma transparência do menu do desktop */
+    .menu-lista {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 16px 12px;
+        background: #1e222ec5;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 14px 24px rgba(22, 32, 51, .35);
+    }
+    .menu-aberto .menu-lista { display: flex; }
+    .topo.menu-aberto {
+        background: #1e222ec5;
+        border-bottom-color: transparent;
+    }
+
+    .menu-lista li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
+    .menu-lista a {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1rem;
+        border-bottom: 0;
+    }
+
+    .hero { margin-top: 62px; padding: 40px 20px; }
+
+    /* Placa do topo: continua em 3 colunas (logo, 25, foto), só menor */
+    .placa { gap: 20px; }
+    .placa-logo img { max-width: 100%; }
+    .placa-preco-img { max-width: 100%; }
+    .status { margin-top: 20px; }
+
+    .secao { padding: 56px 20px; }
+    .secao-titulo { margin-bottom: 32px; }
+    .secao-titulo h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); }
+
+    /* História */
+    .historia {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .polaroide { max-width: 340px; margin: 0 auto; }
+
+    /* Vídeo */
+    .video-area {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        justify-items: center;
+    }
+    .video-texto { max-width: 480px; width: 100%; }
+    .video-texto .botao { max-width: none; }
+
+    /* Cartões 2 x 2 */
+    .cartoes { grid-template-columns: repeat(2, 1fr); }
+
+    /* Horários e local */
+    .blocos { grid-template-columns: repeat(2, 1fr); }
+    .blocos .bloco:last-child { grid-column: 1 / -1; }
+    .foto-fachada { height: 220px; }
+}
+
+/* ---------- Placa empilhada (celular): logo, 25, foto ---------- */
+@media (max-width: 700px) {
+    .hero {
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        background: #162033;           /* o brilho vem do .placa-centro::before */
+    }
+    .placa {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 24px;
+    }
+    .placa-logo img { max-width: 210px; }
+    .placa-preco-img { max-width: 360px; }
+    .placa-espelho { max-width: 240px; }
+
+    /* Mesmo brilho do desktop, mas centrado no preço */
+    .placa-centro { position: relative; width: 100%; }
+    .placa-centro::before {
+        content: "";
+        position: absolute;
+        inset: -40% -30%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 50%, #c6cfe23e, transparent 60%);
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+    body { font-size: .97rem; }
+
+    .menu-zap { padding: 10px 16px; font-size: .8rem; }
+    .logo-img { width: 46px; }
+    .logo-texto strong { font-size: 1.15rem; }
+
+    .hero { padding: 32px 16px; }
+    .placa-pagamento { font-size: .9rem; }
+    .status {
+        margin-top: 20px;
+        padding: 8px 16px;
+        border-radius: 18px;
+        text-align: left;
+        line-height: 1.35;
+    }
+
+    .secao { padding: 44px 16px; }
+    .rabisco { font-size: 1.3rem; }
+
+    .lista-check { grid-template-columns: 1fr; }
+
+    /* Tabela de preços: preço à direita, nome e descrição ocupam o resto */
+    .tabela { padding: 4px 16px 18px; }
+    .item {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 0;
+    }
+    .item input { align-self: flex-start; margin: 3px 0 0; flex-shrink: 0; }
+    .item-info { flex: 1; max-width: none; min-width: 0; }
+    .item-pontos { display: none; }
+    .item-nome { font-size: 1.05rem; }
+    .item-preco { font-size: 1.25rem; padding-top: 1px; }
+    .selo { display: inline-block; margin: 4px 0 0; }
+    .total { gap: 12px; }
+    .total strong { font-size: 1.5rem; white-space: nowrap; }
+
+    /* Vídeo: moldura do celular acompanha a largura da tela */
+    .celular {
+        width: min(300px, 100%);
+        height: auto;
+        aspect-ratio: 300 / 530;
+    }
+
+    .cartoes { grid-template-columns: 1fr; gap: 18px; }
+
+    .blocos { grid-template-columns: 1fr; }
+    .foto-fachada { height: 190px; }
+    .telefone { font-size: 1.5rem; }
+
+    /* Botões fáceis de tocar */
+    .botao { padding: 14px 16px; }
+    .botao-pequeno { padding: 12px 8px; }
+}
+
+/* ---------- Celular pequeno ---------- */
+@media (max-width: 400px) {
+    .logo-texto small { display: none; }
+    .logo-texto strong { font-size: 1.05rem; }
+
+    /* WhatsApp sai do topo e passa para dentro do menu */
+    .menu-zap { display: none; }
+    .menu-lista .so-mobile { display: block; }
+    .menu-lista .so-mobile a { color: #6fe0a8; font-weight: 600; }
+
+    .secao-titulo h2 { font-size: 1.5rem; }
+    .botoes-lado { flex-direction: column; }
+    .botao-pequeno { margin-top: 0; }
+}
+
+/* ---------- Telas muito largas ---------- */
+@media (min-width: 1500px) {
+    html { font-size: 106%; }
+}
+
+/* ---------- Acessibilidade: menos animação ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

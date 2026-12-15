@@ -8,6 +8,56 @@
     <meta name="description" content="Salão de Beleza do Trabalhador: cortes masculinos e femininos com preço justo, desde 2014. Atendimento por ordem de chegada, sem hora marcada.">
     <title>Salão de Beleza do Trabalhador</title>
 
+    <meta name="theme-color" content="#162033">
+
+    <!-- Ícones da aba do navegador e da tela inicial do celular -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, Facebook).
+         ATENÇÃO: troque SEU-DOMINIO.com.br pelo endereço final do site (esses links precisam ser completos). -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Salão de Beleza do Trabalhador">
+    <meta property="og:title" content="Salão de Beleza do Trabalhador - Corte masculino R$ 25,00">
+    <meta property="og:description" content="Cortes masculinos e femininos com preço justo desde 2014. Sem hora marcada, por ordem de chegada. Asa Norte, Brasília - DF.">
+    <meta property="og:url" content="https://SEU-DOMINIO.com.br/">
+    <meta property="og:image" content="https://SEU-DOMINIO.com.br/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo do Salão de Beleza do Trabalhador e o preço do corte masculino: R$ 25,00">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Dados para o Google entender que é um negócio local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HairSalon",
+      "name": "Salão de Beleza do Trabalhador",
+      "description": "Cortes masculinos e femininos com preço justo desde 2014, por ordem de chegada.",
+      "foundingDate": "2014",
+      "telephone": "+55-61-99878-9868",
+      "priceRange": "R$ 25 - R$ 50",
+      "paymentAccepted": "Cartão, Pix",
+      "image": "https://SEU-DOMINIO.com.br/img/og-image.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "SCLRN 706, Bloco D, Loja 17",
+        "addressLocality": "Brasília",
+        "addressRegion": "DF",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "18:00" }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,24 +65,29 @@
     <header class="topo" id="topo">
         <nav class="menu">
             <a class="logo" href="#inicio">
-                <img class="logo-img" src="img/logo.png" alt="Logo do Salão de Beleza do Trabalhador" width="48" height="46">
+                <img class="logo-img" src="img/logo.webp" alt="Logo do Salão de Beleza do Trabalhador" width="48" height="46">
                 <span class="logo-texto">
                     <small>Salão de Beleza do</small>
                     <strong>Trabalhador</strong>
                 </span>
             </a>
 
-            <ul class="menu-lista">
+            <ul class="menu-lista" id="menuLista">
                 <li><a href="#salao">O Salão</a></li>
                 <li><a href="#servicos">Serviços e Preços</a></li>
                 <li><a href="#video">Vídeo</a></li>
                 <li><a href="#diferenciais">Diferenciais</a></li>
                 <li><a href="#local">Horários e Local</a></li>
+                <li class="so-mobile"><a href="https://wa.me/5561998789868?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20sal%C3%A3o." target="_blank" rel="noopener">WhatsApp</a></li>
             </ul>
 
             <a class="menu-zap" href="https://wa.me/5561998789868?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20sal%C3%A3o." target="_blank" rel="noopener">
                 WhatsApp
             </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLista">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
@@ -42,11 +97,11 @@
             
             <div class="placa">
                 <div class="placa-logo">
-                    <img src="img/logo.png" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
+                    <img src="img/logo.webp" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
                 </div>
                 <div class="placa-centro">
 
-                    <img class="placa-preco-img" src="img/25.png" alt="Corte masculino R$ 25,00">
+                    <img class="placa-preco-img" src="img/25.webp" alt="Corte masculino R$ 25,00">
                     <p class="placa-pagamento">Aceitamos cartão e Pix</p>
                     <p class="status" id="statusSalao" aria-live="polite">
                 <span class="status-bolinha"></span>
@@ -57,7 +112,7 @@
                 </div>
                 <div class="placa-foto">
                     <div class="placa-espelho">
-                        <img src="img/cliente.jpg" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
+                        <img src="img/cliente.webp" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
                     </div>
                 </div>
             </div>
@@ -73,7 +128,7 @@
                     </header>
             <div class="historia">
                 <figure class="polaroide">
-                    <img src="img/dono.jpg" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
+                    <img src="img/dono.webp" loading="lazy" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
                     <figcaption>tradição desde 2014</figcaption>
                 </figure>
 
@@ -137,7 +192,7 @@
                 <label class="item">
                     <input type="checkbox" name="servico" data-preco="35">
                     <span class="item-info">
-                        <span class="item-nome">Barba / acabamento (pezinho)</span>
+                        <span class="item-nome">Barba / acabamento</span>
                         <span class="item-desc">Alinhamento na navalha, desenho de barba e acabamento.</span>
                     </span>
                     <span class="item-pontos"></span>
@@ -176,7 +231,7 @@
 
             <div class="video-area">
                 <figure class="celular">
-                    <video id="videoSalao" controls poster="img/capa.jpg">
+                    <video id="videoSalao" controls preload="metadata" playsinline poster="img/capa.webp">
                         <source src="img/apresentacao.mp4" type="video/mp4">
                         Seu navegador não suporta vídeo. Mande uma mensagem no WhatsApp (61) 9 9878-9868 para saber mais.
                     </video>
@@ -272,7 +327,7 @@
                 <article class="bloco">
                     <h3>Onde estamos</h3>
                     <p class="endereco">SCLRN 706, Bloco D, Loja 17<br>Asa Norte - Brasília - DF</p>
-                    <img class="foto-fachada" src="img/fachada.jpg" alt='Fachada do salão com a placa azul "Corte masculino R$ 25,00" e o proprietário na porta'>
+                    <img class="foto-fachada" src="img/fachada.webp" loading="lazy" alt='Fachada do salão com a placa azul "Corte masculino R$ 25,00" e o proprietário na porta'>
 
                     <a class="botao botao-mapa" href="https://www.google.com/maps/search/?api=1&query=SCLRN+706+Bloco+D+Loja+17+Bras%C3%ADlia+DF" target="_blank" rel="noopener">
                         Abrir no Google Maps
