@@ -94,7 +94,7 @@
     <main>
 
         <section class="hero" id="inicio">
-            
+
             <div class="placa">
                 <div class="placa-logo">
                     <img src="img/logo.webp" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
@@ -104,9 +104,12 @@
                     <img class="placa-preco-img" src="img/25.webp" alt="Corte masculino R$ 25,00">
                     <p class="placa-pagamento">Aceitamos cartão e Pix</p>
                     <p class="status" id="statusSalao" aria-live="polite">
-                <span class="status-bolinha"></span>
-                <span id="statusTexto">Conferindo horário...</span>
-            </p>
+                        <span class="status-linha">
+                            <span class="status-bolinha"></span>
+                            <span id="statusTexto">Conferindo horário...</span>
+                        </span>
+                        <span class="status-extra" id="statusExtra"></span>
+                    </p>
                     
                     
                 </div>
@@ -119,7 +122,38 @@
             
         </section>
 
-        <div class="faixa-barbeiro"></div>
+        <!-- Faixa do barbeiro: listras e palavras correm para o lado (enfeite; os serviços completos estão mais abaixo).
+             A lista aparece duas vezes de propósito: é isso que faz a faixa emendar sem buraco. Ao mudar uma, mude a outra. -->
+        <div class="faixa-barbeiro" aria-hidden="true">
+            <div class="faixa-trilho">
+                <ul class="faixa-grupo">
+                    <li>Corte masculino</li>
+                    <li>Corte feminino</li>
+                    <li>Degradê</li>
+                    <li>Social</li>
+                    <li>Navalhado</li>
+                    <li>Barba</li>
+                    <li>Sem hora marcada</li>
+                    <li>Cartão e Pix</li>
+                    <li>Cortesia da casa</li>
+                    <li>Desde 2014</li>
+                    <li>Ambiente climatizado</li>
+                </ul>
+                <ul class="faixa-grupo">
+                    <li>Corte masculino</li>
+                    <li>Corte feminino</li>
+                    <li>Degradê</li>
+                    <li>Social</li>
+                    <li>Navalhado</li>
+                    <li>Barba</li>
+                    <li>Sem hora marcada</li>
+                    <li>Cartão e Pix</li>
+                    <li>Cortesia da casa</li>
+                    <li>Desde 2014</li>
+                    <li>Ambiente climatizado</li>
+                </ul>
+            </div>
+        </div>
 
         <section class="secao papel" id="salao">
             <header class="secao-titulo">
@@ -192,7 +226,7 @@
                 <label class="item">
                     <input type="checkbox" name="servico" data-preco="35">
                     <span class="item-info">
-                        <span class="item-nome">Barba / acabamento</span>
+                        <span class="item-nome">Barba / acabamento (pezinho)</span>
                         <span class="item-desc">Alinhamento na navalha, desenho de barba e acabamento.</span>
                     </span>
                     <span class="item-pontos"></span>

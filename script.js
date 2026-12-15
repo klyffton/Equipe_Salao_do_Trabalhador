@@ -49,15 +49,18 @@ function atualizarStatus() {
 
     const statusSalao = document.getElementById("statusSalao");
     const statusTexto = document.getElementById("statusTexto");
+    const statusExtra = document.getElementById("statusExtra");
 
     statusSalao.classList.remove("aberto", "fechado");
 
     if (horarioHoje && agora.hora >= horarioHoje.abre && agora.hora < horarioHoje.fecha) {
         statusSalao.classList.add("aberto");
-        statusTexto.textContent = "Aberto agora, vá chegando! Fechamos às " + horarioHoje.fecha + "h";
+        statusTexto.textContent = "Aberto agora, vá chegando!";
+        statusExtra.textContent = "Fechamos às " + horarioHoje.fecha + "h";
     } else {
         statusSalao.classList.add("fechado");
-        statusTexto.textContent = "Fechado agora. Confira nossos horários abaixo!";
+        statusTexto.textContent = "Fechado agora";
+        statusExtra.textContent = "Confira nossos horários abaixo";
     }
 }
 

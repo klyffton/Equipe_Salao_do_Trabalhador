@@ -212,18 +212,30 @@ a {
 .status {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 6px 12px;
     margin: 28px 0 0;
-    padding: 7px 18px;
+    padding: 8px 20px;
     border: 1px dashed rgba(255, 255, 255, .28);
     border-radius: 50px;
     font-size: .85rem;
     color: #e2e8f0;
 }
 
+.status-linha {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.status-extra { opacity: .85; }
+
 .status-bolinha {
     width: 10px;
     height: 10px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: #888;
 }
@@ -243,15 +255,74 @@ a {
     100% { box-shadow: 0 0 0 0 rgba(31, 157, 99, 0); }
 }
 
+/* Faixa do barbeiro: listras (em cima e embaixo) e palavras correndo para o lado.
+   Cada listra repete a cada 96px na horizontal; a animação anda exatamente 96px,
+   por isso o ciclo fecha sem emenda. */
 .faixa-barbeiro {
-    height: 16px;
+    position: relative;
+    overflow: hidden;
+    padding: 18px 0;
+    background: #fffffffb;
+    color: #740a0c;
+}
+
+.faixa-barbeiro::before,
+.faixa-barbeiro::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
     background: repeating-linear-gradient(
         -45deg,
-        #b81d24 0 16px,
-        #fff 16px 32px,
-        #162033 32px 48px,
-        #fff 48px 64px
-    );
+        #b81d24 0 16.97px,
+        #fff 16.97px 33.94px,
+        #162033 33.94px 50.91px,
+        #fff 50.91px 67.88px
+    ) 0 0 / 96px 10px repeat-x;
+    animation: faixa-correr 4s linear infinite;
+}
+
+.faixa-barbeiro::before { top: 0; }
+.faixa-barbeiro::after  { bottom: 0; }
+
+@keyframes faixa-correr {
+    to { background-position: -96px 0; }
+}
+
+.faixa-trilho {
+    display: flex;
+    width: max-content;
+    animation: palavras-correr 45s linear infinite;
+}
+
+.faixa-grupo {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faixa-grupo li {
+    display: flex;
+    align-items: center;
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.faixa-grupo li::after {
+    content: "✂";
+    margin: 0 30px;
+    font-size: .9rem;
+    color: #f08a84;
+}
+
+@keyframes palavras-correr {
+    to { transform: translateX(-50%); }
 }
 
 /* ------------- Seções ------------- */
@@ -1023,13 +1094,24 @@ img, video { max-width: 100%; }
 
     .hero { padding: 32px 16px; }
     .placa-pagamento { font-size: .9rem; }
+    /* Pílula de status: duas linhas centralizadas, sem palavra sozinha */
     .status {
+        flex-direction: column;
+        width: fit-content;
+        max-width: 100%;
         margin-top: 20px;
-        padding: 8px 16px;
+        padding: 10px 22px;
+        gap: 2px;
         border-radius: 18px;
-        text-align: left;
+        text-align: center;
         line-height: 1.35;
     }
+    .status-linha { font-size: .95rem; }
+    .status-extra { font-size: .8rem; }
+
+    .faixa-barbeiro { padding: 15px 0; }
+    .faixa-grupo li { font-size: 1.05rem; }
+    .faixa-grupo li::after { margin: 0 22px; }
 
     .secao { padding: 44px 16px; }
     .rabisco { font-size: 1.3rem; }
@@ -1097,4 +1179,7 @@ img, video { max-width: 100%; }
         animation: none !important;
         transition: none !important;
     }
+    .faixa-trilho { width: auto; justify-content: center; }
+    .faixa-grupo { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+    .faixa-grupo + .faixa-grupo { display: none; }
 }

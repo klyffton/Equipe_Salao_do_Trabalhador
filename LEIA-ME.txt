@@ -1,0 +1,29 @@
+SALAO DE BELEZA DO TRABALHADOR - NOTAS DO SITE
+
+ANTES DE PUBLICAR
+1) Troque SEU-DOMINIO.com.br pelo endereco final do site em 3 lugares do index.html
+   (og:url, og:image e "image" dentro do bloco de dados do Google).
+   Sem isso a previa do WhatsApp nao mostra a imagem.
+   Dica: abra o index.html no editor e use Localizar e Substituir.
+
+2) Textos provisorios que ainda precisam da confirmacao do dono (procure no index.html):
+   - "[Horarios a confirmar com o proprietario]"
+   - Item "Outros servicos (sobrancelha / hidratacao)" na tabela de precos
+   - "* Valores sujeitos a confirmacao final com o proprietario"
+   - Credito do rodape ("Projeto Final IFB 2026")
+
+COMO MUDAR DEPOIS
+- Horarios: no script.js (objeto HORARIOS, no comeco) E no index.html (lista "Horario de funcionamento").
+  Os dois precisam ser iguais. Tambem atualize o bloco de dados do Google (openingHoursSpecification).
+- Feriados / dias sem atendimento: no script.js, preencha DIAS_FECHADOS, por exemplo:
+  const DIAS_FECHADOS = ["2026-12-25", "2027-01-01"];
+- Precos: no index.html, cada item da tabela tem data-preco="..." (valor usado na soma) e o texto do preco.
+- O status "Aberto agora" usa sempre o horario de Brasilia.
+
+FAIXA DO BARBEIRO (listras + palavras que correm para o lado)
+- Fica logo abaixo do topo. As palavras sao as <li> dentro de <div class="faixa-barbeiro"> no index.html.
+  A lista aparece DUAS vezes de proposito (e o que faz a faixa emendar sem buraco): ao mudar uma, mude a outra igual.
+- Velocidade das listras: style.css, "animation: faixa-correr 4s" (menor numero = mais rapido).
+  Velocidade das palavras: "animation: palavras-correr 45s" (menor numero = mais rapido).
+- Sobrancelha e hidratacao ficaram de fora porque ainda estao "a confirmar" com o dono.
+- Para quem desativa animacoes no aparelho, a faixa fica parada, com as palavras centralizadas.
