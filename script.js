@@ -187,7 +187,7 @@ videoSalao.addEventListener("ended", function () {
 // Rolou a página com o vídeo tocando: pausa e volta para a capa.
 // Tolerância de 8px para um toque que "mexe" a tela sem querer não pausar o vídeo.
 window.addEventListener("scroll", function () {
-    if (!videoSalao.paused && Math.abs(window.scrollY - scrollAoTocar) > 8) {
+    if (!videoSalao.paused && Math.abs(window.scrollY - scrollAoTocar) > 25) {
         voltarParaCapa();
     }
 }, { passive: true });
