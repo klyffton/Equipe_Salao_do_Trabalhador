@@ -140,109 +140,57 @@ botaoCopiar.addEventListener("click", function () {
 });
 
 // ---------------------------------------------------------------
-// Vídeo: toca sozinho (mudo) quando aparece na tela e pausa quando sai.
-// Em Smart TV isso evita decodificar vídeo fora da tela, que derruba o FPS.
+// Vídeo sob demanda: a página abre só com a capa e o botão de Play.
+// Nada de autoplay: o vídeo só baixa e toca depois do clique (leve em qualquer aparelho).
 // ---------------------------------------------------------------
 const videoSalao = document.getElementById("videoSalao");
 const videoPlay = document.getElementById("videoPlay");
-const videoSom = document.getElementById("videoSom");
+const cartaoVideo = videoSalao.closest(".celular");
+let scrollAoTocar = 0;
 
-const prefereMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const estadosVideo = new Map();
-
-function atualizarBotoesVideo() {
-    // "assistir" aparece quando o vídeo está parado; "Ativar som" quando toca mudo
-    videoPlay.classList.toggle("escondido", !videoSalao.paused);
-    videoSom.hidden = videoSalao.paused || !videoSalao.muted;
+function tocarVideo() {
+    cartaoVideo.classList.add("tocando");        // mostra o vídeo por cima da capa
+    videoSalao.muted = false;                    // com som
+    videoSalao.volume = 1;
+    scrollAoTocar = window.scrollY;
+    const promessa = videoSalao.play();
+    if (promessa && promessa.catch) {
+        promessa.catch(function () { voltarParaCapa(); });
+    }
 }
 
-function tocarSePermitido(v) {
-    const e = estadosVideo.get(v);
-    if (prefereMenosMovimento || document.hidden) return;
-    if (!e.visivel || e.pausadoPeloUsuario || e.terminou || !v.paused) return;
-    const promessa = v.play();
-    if (promessa && promessa.catch) promessa.catch(function () { /* a TV bloqueou: o botão "assistir" continua aí */ });
+// Pausa mantendo o vídeo na tela (clique no vídeo): o Play volta a aparecer
+function pausarVideo() {
+    videoSalao.pause();
 }
 
-function pausarAutomaticamente(v) {
-    if (v.paused) return;
-    estadosVideo.get(v).pausaAutomatica = true;
-    v.pause();
+// Pausa e volta para a capa (rolagem da página, fim do vídeo)
+function voltarParaCapa() {
+    videoSalao.pause();
+    cartaoVideo.classList.remove("tocando");
 }
 
-document.querySelectorAll("video").forEach(function (v) {
-    // Para tocar sozinho o vídeo precisa estar mudo e em linha (sem tela cheia forçada)
-    v.muted = true;
-    v.defaultMuted = true;
-    v.playsInline = true;
-    v.setAttribute("playsinline", "");
-    v.setAttribute("webkit-playsinline", "");
+videoPlay.addEventListener("click", tocarVideo);
 
-    estadosVideo.set(v, { visivel: false, pausaAutomatica: false, pausadoPeloUsuario: false, terminou: false });
-
-    v.addEventListener("pause", function () {
-        const e = estadosVideo.get(v);
-        if (e.pausaAutomatica) {
-            e.pausaAutomatica = false;          // fomos nós (saiu da tela)
-        } else if (!v.ended) {
-            e.pausadoPeloUsuario = true;        // a pessoa pausou: não retomar sozinho
-        }
-    });
-    v.addEventListener("play", function () {
-        const e = estadosVideo.get(v);
-        e.pausadoPeloUsuario = false;
-        e.terminou = false;
-    });
-    v.addEventListener("ended", function () { estadosVideo.get(v).terminou = true; });
+videoSalao.addEventListener("click", function () {
+    if (!videoSalao.paused) pausarVideo();
 });
 
-if ("IntersectionObserver" in window) {
-    const observadorVideo = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (entrada) {
-            const v = entrada.target;
-            const cartao = v.closest(".celular");
-            estadosVideo.get(v).visivel = entrada.isIntersecting && entrada.intersectionRatio >= 0.25;
-            // Totalmente fora da tela: esconde a camada do player (a capa fica no fundo do card).
-            // Qualquer parte visível: o player volta a aparecer antes de tocar.
-            if (cartao) cartao.classList.toggle("video-fora", !entrada.isIntersecting);
+videoSalao.addEventListener("play", function () { videoPlay.classList.add("escondido"); });
+videoSalao.addEventListener("pause", function () { videoPlay.classList.remove("escondido"); });
 
-            if (estadosVideo.get(v).visivel) {
-                tocarSePermitido(v);
-            } else {
-                pausarAutomaticamente(v);   // pausa limpa assim que sobra menos de 25% do vídeo
-            }
-        });
-    }, { threshold: [0, 0.25] });
-
-    estadosVideo.forEach(function (_, v) { observadorVideo.observe(v); });
-}
-
-// Aba/app em segundo plano: pausa; ao voltar, retoma se o vídeo ainda estiver visível
-document.addEventListener("visibilitychange", function () {
-    estadosVideo.forEach(function (_, v) {
-        if (document.hidden) {
-            pausarAutomaticamente(v);
-        } else {
-            tocarSePermitido(v);
-        }
-    });
+videoSalao.addEventListener("ended", function () {
+    videoSalao.currentTime = 0;
+    voltarParaCapa();
 });
 
-// Clique em "assistir": é gesto da pessoa, então já liga o som
-videoPlay.addEventListener("click", function () {
-    videoSalao.muted = false;
-    videoSalao.play();
-});
-
-videoSom.addEventListener("click", function () {
-    videoSalao.muted = false;
-    atualizarBotoesVideo();
-});
-
-["play", "pause", "volumechange", "ended"].forEach(function (nome) {
-    videoSalao.addEventListener(nome, atualizarBotoesVideo);
-});
-atualizarBotoesVideo();
+// Rolou a página com o vídeo tocando: pausa e volta para a capa.
+// Tolerância de 8px para um toque que "mexe" a tela sem querer não pausar o vídeo.
+window.addEventListener("scroll", function () {
+    if (!videoSalao.paused && Math.abs(window.scrollY - scrollAoTocar) > 8) {
+        voltarParaCapa();
+    }
+}, { passive: true });
 
 // ---------------------------------------------------------------
 // Animações infinitas (faixa do barbeiro): pausam quando saem da tela
