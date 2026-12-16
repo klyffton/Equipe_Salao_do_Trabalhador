@@ -16,19 +16,26 @@
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-    <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, Facebook).
-         ATENÇÃO: troque SEU-DOMINIO.com.br pelo endereço final do site (esses links precisam ser completos). -->
+    <!-- Prévia ao compartilhar o link (WhatsApp, Telegram, Instagram, Facebook, X).
+         Os endereços precisam ser completos (https://...), o WhatsApp não lê caminho relativo.
+         Se o site mudar de endereço (domínio próprio), troque https://klyffton.github.io/Equipe_Salao_do_Trabalhador/ nos locais abaixo. -->
+    <link rel="canonical" href="https://klyffton.github.io/Equipe_Salao_do_Trabalhador/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Salão de Beleza do Trabalhador">
+    <meta property="og:url" content="https://klyffton.github.io/Equipe_Salao_do_Trabalhador/">
     <meta property="og:title" content="Salão de Beleza do Trabalhador - Corte masculino R$ 25,00">
     <meta property="og:description" content="Cortes masculinos e femininos com preço justo desde 2014. Sem hora marcada, por ordem de chegada. Asa Norte, Brasília - DF.">
-    <meta property="og:url" content="https://SEU-DOMINIO.com.br/">
-    <meta property="og:image" content="https://SEU-DOMINIO.com.br/img/og-image.jpg">
+    <meta property="og:image" content="https://klyffton.github.io/Equipe_Salao_do_Trabalhador/img/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://klyffton.github.io/Equipe_Salao_do_Trabalhador/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Logo do Salão de Beleza do Trabalhador e o preço do corte masculino: R$ 25,00">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Salão de Beleza do Trabalhador - Corte masculino R$ 25,00">
+    <meta name="twitter:description" content="Cortes masculinos e femininos com preço justo desde 2014. Sem hora marcada. Asa Norte, Brasília - DF.">
+    <meta name="twitter:image" content="https://klyffton.github.io/Equipe_Salao_do_Trabalhador/img/og-image.jpg">
 
     <!-- Dados para o Google entender que é um negócio local -->
     <script type="application/ld+json">
@@ -41,7 +48,8 @@
       "telephone": "+55-61-99878-9868",
       "priceRange": "R$ 25 - R$ 50",
       "paymentAccepted": "Cartão, Pix",
-      "image": "https://SEU-DOMINIO.com.br/img/og-image.jpg",
+      "image": "https://klyffton.github.io/Equipe_Salao_do_Trabalhador/img/og-image.jpg",
+      "url": "https://klyffton.github.io/Equipe_Salao_do_Trabalhador/",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "SCLRN 706, Bloco D, Loja 17",
@@ -133,6 +141,7 @@
                     <li>Social</li>
                     <li>Navalhado</li>
                     <li>Barba</li>
+                    <li>Pezinho</li>
                     <li>Sem hora marcada</li>
                     <li>Cartão e Pix</li>
                     <li>Cortesia da casa</li>
@@ -146,6 +155,7 @@
                     <li>Social</li>
                     <li>Navalhado</li>
                     <li>Barba</li>
+                    <li>Pezinho</li>
                     <li>Sem hora marcada</li>
                     <li>Cartão e Pix</li>
                     <li>Cortesia da casa</li>
@@ -265,10 +275,12 @@
 
             <div class="video-area">
                 <figure class="celular">
-                    <video id="videoSalao" controls muted playsinline preload="metadata" poster="img/capa.webp">
+                    <div class="celular-tela">
+                        <video id="videoSalao" controls muted playsinline preload="metadata" poster="img/capa.webp">
                         <source src="img/apresentacao.mp4" type="video/mp4">
                         Seu navegador não suporta vídeo. Mande uma mensagem no WhatsApp (61) 9 9878-9868 para saber mais.
                     </video>
+                    </div>
                     <button class="video-som" id="videoSom" type="button" hidden>Ativar som</button>
                     <button class="video-play" id="videoPlay" type="button">
                         <span class="video-play-icone"></span>

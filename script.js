@@ -200,14 +200,19 @@ if ("IntersectionObserver" in window) {
     const observadorVideo = new IntersectionObserver(function (entradas) {
         entradas.forEach(function (entrada) {
             const v = entrada.target;
+            const cartao = v.closest(".celular");
             estadosVideo.get(v).visivel = entrada.isIntersecting && entrada.intersectionRatio >= 0.25;
+            // Totalmente fora da tela: esconde a camada do player (a capa fica no fundo do card).
+            // Qualquer parte visível: o player volta a aparecer antes de tocar.
+            if (cartao) cartao.classList.toggle("video-fora", !entrada.isIntersecting);
+
             if (estadosVideo.get(v).visivel) {
                 tocarSePermitido(v);
             } else {
-                pausarAutomaticamente(v);
+                pausarAutomaticamente(v);   // pausa limpa assim que sobra menos de 25% do vídeo
             }
         });
-    }, { threshold: 0.25 });
+    }, { threshold: [0, 0.25] });
 
     estadosVideo.forEach(function (_, v) { observadorVideo.observe(v); });
 }
