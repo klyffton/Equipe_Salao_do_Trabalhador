@@ -1,13 +1,21 @@
-// Sombra no menu ao rolar a página
+// Sombra no menu ao rolar a página.
+// Listener "passive" + no máximo uma atualização por quadro: não trava a rolagem em TVs fracas.
 const topo = document.getElementById("topo");
+let topoAgendado = false;
+
+function atualizarTopo() {
+    topo.classList.toggle("rolou", window.scrollY > 10);
+    topoAgendado = false;
+}
 
 window.addEventListener("scroll", function () {
-    if (window.scrollY > 10) {
-        topo.classList.add("rolou");
-    } else {
-        topo.classList.remove("rolou");
+    if (!topoAgendado) {
+        topoAgendado = true;
+        requestAnimationFrame(atualizarTopo);
     }
-});
+}, { passive: true });
+
+atualizarTopo();
 
 // Verificar se o salão está aberto ou fechado no momento
 const HORARIOS = {
@@ -131,21 +139,117 @@ botaoCopiar.addEventListener("click", function () {
     }, 2500);
 });
 
-// Botão de play do vídeo
+// ---------------------------------------------------------------
+// Vídeo: toca sozinho (mudo) quando aparece na tela e pausa quando sai.
+// Em Smart TV isso evita decodificar vídeo fora da tela, que derruba o FPS.
+// ---------------------------------------------------------------
 const videoSalao = document.getElementById("videoSalao");
 const videoPlay = document.getElementById("videoPlay");
+const videoSom = document.getElementById("videoSom");
 
+const prefereMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const estadosVideo = new Map();
+
+function atualizarBotoesVideo() {
+    // "assistir" aparece quando o vídeo está parado; "Ativar som" quando toca mudo
+    videoPlay.classList.toggle("escondido", !videoSalao.paused);
+    videoSom.hidden = videoSalao.paused || !videoSalao.muted;
+}
+
+function tocarSePermitido(v) {
+    const e = estadosVideo.get(v);
+    if (prefereMenosMovimento || document.hidden) return;
+    if (!e.visivel || e.pausadoPeloUsuario || e.terminou || !v.paused) return;
+    const promessa = v.play();
+    if (promessa && promessa.catch) promessa.catch(function () { /* a TV bloqueou: o botão "assistir" continua aí */ });
+}
+
+function pausarAutomaticamente(v) {
+    if (v.paused) return;
+    estadosVideo.get(v).pausaAutomatica = true;
+    v.pause();
+}
+
+document.querySelectorAll("video").forEach(function (v) {
+    // Para tocar sozinho o vídeo precisa estar mudo e em linha (sem tela cheia forçada)
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+
+    estadosVideo.set(v, { visivel: false, pausaAutomatica: false, pausadoPeloUsuario: false, terminou: false });
+
+    v.addEventListener("pause", function () {
+        const e = estadosVideo.get(v);
+        if (e.pausaAutomatica) {
+            e.pausaAutomatica = false;          // fomos nós (saiu da tela)
+        } else if (!v.ended) {
+            e.pausadoPeloUsuario = true;        // a pessoa pausou: não retomar sozinho
+        }
+    });
+    v.addEventListener("play", function () {
+        const e = estadosVideo.get(v);
+        e.pausadoPeloUsuario = false;
+        e.terminou = false;
+    });
+    v.addEventListener("ended", function () { estadosVideo.get(v).terminou = true; });
+});
+
+if ("IntersectionObserver" in window) {
+    const observadorVideo = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+            const v = entrada.target;
+            estadosVideo.get(v).visivel = entrada.isIntersecting && entrada.intersectionRatio >= 0.25;
+            if (estadosVideo.get(v).visivel) {
+                tocarSePermitido(v);
+            } else {
+                pausarAutomaticamente(v);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    estadosVideo.forEach(function (_, v) { observadorVideo.observe(v); });
+}
+
+// Aba/app em segundo plano: pausa; ao voltar, retoma se o vídeo ainda estiver visível
+document.addEventListener("visibilitychange", function () {
+    estadosVideo.forEach(function (_, v) {
+        if (document.hidden) {
+            pausarAutomaticamente(v);
+        } else {
+            tocarSePermitido(v);
+        }
+    });
+});
+
+// Clique em "assistir": é gesto da pessoa, então já liga o som
 videoPlay.addEventListener("click", function () {
+    videoSalao.muted = false;
     videoSalao.play();
 });
 
-videoSalao.addEventListener("play", function () {
-    videoPlay.classList.add("escondido");
+videoSom.addEventListener("click", function () {
+    videoSalao.muted = false;
+    atualizarBotoesVideo();
 });
 
-videoSalao.addEventListener("pause", function () {
-    videoPlay.classList.remove("escondido");
+["play", "pause", "volumechange", "ended"].forEach(function (nome) {
+    videoSalao.addEventListener(nome, atualizarBotoesVideo);
 });
+atualizarBotoesVideo();
+
+// ---------------------------------------------------------------
+// Animações infinitas (faixa do barbeiro): pausam quando saem da tela
+// ---------------------------------------------------------------
+if ("IntersectionObserver" in window) {
+    const observadorAnimacao = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+            entrada.target.classList.toggle("fora", !entrada.isIntersecting);
+        });
+    });
+    document.querySelectorAll(".faixa-barbeiro").forEach(function (el) { observadorAnimacao.observe(el); });
+}
 
 // Menu "hambúrguer" (celular e tablet)
 const menuToggle = document.getElementById("menuToggle");

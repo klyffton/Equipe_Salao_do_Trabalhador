@@ -58,6 +58,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -96,11 +97,11 @@
 
             <div class="placa">
                 <div class="placa-logo">
-                    <img src="img/logo.webp" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
+                    <img src="img/logo.webp" srcset="img/logo.webp 640w, img/logo-1044.webp 1044w" sizes="(min-width: 1500px) 17vw, 300px" width="640" height="618" decoding="async" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
                 </div>
                 <div class="placa-centro">
 
-                    <img class="placa-preco-img" src="img/25.webp" alt="Corte masculino R$ 25,00">
+                    <img class="placa-preco-img" src="img/25.webp" width="1066" height="476" decoding="async" alt="Corte masculino R$ 25,00">
                     <p class="placa-pagamento">Aceitamos cartão e Pix</p>
                     <p class="status" id="statusSalao" aria-live="polite">
                         <span class="status-linha">
@@ -114,7 +115,7 @@
                 </div>
                 <div class="placa-foto">
                     <div class="placa-espelho">
-                        <img src="img/cliente.webp" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
+                        <img src="img/cliente.webp" srcset="img/cliente.webp 640w, img/cliente-896.webp 896w" sizes="(min-width: 1500px) 15vw, 300px" width="640" height="781" decoding="async" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
                     </div>
                 </div>
             </div>
@@ -161,7 +162,7 @@
                     </header>
             <div class="historia">
                 <figure class="polaroide">
-                    <img src="img/dono.webp" loading="lazy" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
+                    <img src="img/dono.webp" srcset="img/dono.webp 720w, img/dono-992.webp 992w" sizes="(min-width: 1500px) 18vw, (max-width: 900px) 340px, 330px" width="720" height="742" loading="lazy" decoding="async" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
                     <figcaption>tradição desde 2014</figcaption>
                 </figure>
 
@@ -264,10 +265,11 @@
 
             <div class="video-area">
                 <figure class="celular">
-                    <video id="videoSalao" controls preload="metadata" playsinline poster="img/capa.webp">
+                    <video id="videoSalao" controls muted playsinline preload="metadata" poster="img/capa.webp">
                         <source src="img/apresentacao.mp4" type="video/mp4">
                         Seu navegador não suporta vídeo. Mande uma mensagem no WhatsApp (61) 9 9878-9868 para saber mais.
                     </video>
+                    <button class="video-som" id="videoSom" type="button" hidden>Ativar som</button>
                     <button class="video-play" id="videoPlay" type="button">
                         <span class="video-play-icone"></span>
                         <span class="video-play-texto">assistir</span>
@@ -360,7 +362,7 @@
                 <article class="bloco">
                     <h3>Onde estamos</h3>
                     <p class="endereco">SCLRN 706, Bloco D, Loja 17<br>Asa Norte - Brasília - DF</p>
-                    <img class="foto-fachada" src="img/fachada.webp" loading="lazy" alt='Fachada do salão com a placa azul "Corte masculino R$ 25,00" e o proprietário na porta'>
+                    <img class="foto-fachada" src="img/fachada.webp" srcset="img/fachada.webp 1100w, img/fachada-1408.webp 1408w" sizes="(min-width: 1500px) 18vw, (max-width: 640px) 100vw, 360px" width="1100" height="588" loading="lazy" decoding="async" alt='Fachada do salão com a placa azul "Corte masculino R$ 25,00" e o proprietário na porta'>
 
                     <a class="botao botao-mapa" href="https://www.google.com/maps/search/?api=1&query=SCLRN+706+Bloco+D+Loja+17+Bras%C3%ADlia+DF" target="_blank" rel="noopener">
                         Abrir no Google Maps
